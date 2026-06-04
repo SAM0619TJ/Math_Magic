@@ -1,9 +1,9 @@
-#ifdef GL_ES
-precision mediump float;
-#endif
+#version 330 core
 
 uniform vec2 u_resolution;
 uniform float u_time;
+
+out vec4 fragColor;
 
 // ========== 噪声 ==========
 float hash21(vec2 p) {
@@ -70,5 +70,5 @@ void main() {
   vec3 fgColor = vec3(0.2, 0.8, 1.0);
   vec3 color = mix(bgColor, fgColor, mask);
 
-  gl_FragColor = vec4(color, 1.0);
+  fragColor = vec4(color, 1.0);
 }

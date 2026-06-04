@@ -1,9 +1,9 @@
-#ifdef GL_ES
-precision mediump float;
-#endif
+#version 330 core
 
 uniform vec2 u_resolution;
 uniform float u_time;
+
+out vec4 fragColor;
 
 void main(){
     // draw a 3d sphere using the distance from the center of the screen
@@ -37,5 +37,5 @@ void main(){
     // Final color with lighting
     vec3 color = baseColor * diff;
 
-    gl_FragColor = vec4(color, 1.0);
+    fragColor = vec4(color, 1.0);
 }

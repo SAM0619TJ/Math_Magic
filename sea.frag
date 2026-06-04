@@ -1,9 +1,9 @@
-#ifdef GL_ES
-precision mediump float;
-#endif
+#version 330 core
 
 uniform vec2 u_resolution;
 uniform float u_time;
+
+out vec4 fragColor;
 
 const int NUM_STEPS = 32;
 const float PI = 3.141592;
@@ -194,5 +194,5 @@ vec3 getPixel(vec2 coord) {
 void main() {
   vec3 color = getPixel(gl_FragCoord.xy);
   color = pow(color, vec3(0.65)); // 轻微 gamma
-  gl_FragColor = vec4(color, 1.0);
+  fragColor = vec4(color, 1.0);
 }

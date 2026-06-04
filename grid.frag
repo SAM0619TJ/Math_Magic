@@ -1,9 +1,9 @@
-#ifdef GL_ES
-precision mediump float;
-#endif
+#version 330 core
 
 uniform vec2 u_resolution;
 uniform float u_time;
+
+out vec4 fragColor;
 
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution;
@@ -17,5 +17,5 @@ void main() {
 
   vec3 color = vec3(line * abs(sin(u_time)), line * st.x, line * st.y);
 
-  gl_FragColor = vec4(color, 1.0);
+  fragColor = vec4(color, 1.0);
 }

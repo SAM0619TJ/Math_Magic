@@ -1,9 +1,9 @@
-#ifdef GL_ES
-precision mediump float;
-#endif
+#version 330 core
 
 uniform vec2 u_resolution;
 uniform float u_time;
+
+out vec4 fragColor;
 
 void main() {
   // Normalized coordinates (aspect-ratio corrected)
@@ -27,5 +27,5 @@ void main() {
   vec3 color = vec3(sin(u_time), 0.25 * cos(u_time), 0.23 * sin(u_time + 1.0));
   color += vec3(1.0, 1.0, 0.5) * glow;
 
-  gl_FragColor = vec4(color, 1.0);
+  fragColor = vec4(color, 1.0);
 }
